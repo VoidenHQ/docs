@@ -1,0 +1,97 @@
+---
+sidebar_position: 1
+id: intro
+title: Welcome to the Voiden docs
+hide_title: true
+---
+
+import Feedback from '@site/src/components/Feedback';
+
+<div className="vd-hero">
+  <span className="vd-pill"><i></i>Offline-first · No account needed</span>
+  <h1>Welcome to the Voiden docs</h1>
+  <p className="vd-lead">Hi. You made it. Everything you need to build, test and document APIs — locally, fast, and without the cloud.</p>
+  <div className="vd-cta">
+    <a className="vd-btn vd-btn--solid" href="/docs/getting-started-section/getting-started/quick-start">Start the quickstart →</a>
+    <a className="vd-btn" href="https://voiden.md/download">Download Voiden</a>
+  </div>
+  <div className="vd-meta"><span>5 min read</span><span>Updated Oct 29, 2026</span><a href="https://github.com/VoidenHQ/docs/edit/main/docs/getting-started-section/intro.mdx">Edit this page</a></div>
+</div>
+
+<p className="vd-eyebrow">You're here because you either…</p>
+
+<div className="vd-grid3">
+  <a className="vd-card" href="/docs/getting-started-section/getting-started/installation" style={{'--c': 'var(--vd-accent)'}}>
+    <span className="vd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+    <strong>Just installed it</strong>
+    <span className="vd-line">…and thought, "Wait, what does this button do?"</span>
+    <span className="vd-go">Take the tour <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+  </a>
+  <a className="vd-card" href="https://github.com/VoidenHQ/feedback/issues" style={{'--c': 'var(--vd-amber)'}}>
+    <span className="vd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0 5 5L21 12.6 12.6 21a2.1 2.1 0 0 1-3-3L18 9.7M3 3l3 3m0 0 2-2 3 3-2 2z"/></svg></span>
+    <strong>Broke something</strong>
+    <span className="vd-line">…and are googling your way through existential dread.</span>
+    <span className="vd-go">Troubleshooting <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+  </a>
+  <a className="vd-card" href="/docs/getting-started-section/getting-started/the-basics" style={{'--c': 'var(--vd-green)'}}>
+    <span className="vd-tile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h14v17H6a2 2 0 0 0-2 2zM4 19V5M9 7h7"/></svg></span>
+    <strong>Love reading docs</strong>
+    <span className="vd-line">…in which case, wow. We respect you. Fear you, even.</span>
+    <span className="vd-go">Read it all <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
+  </a>
+</div>
+
+## What is Voiden?
+
+Voiden is an offline-first API client and workspace for developers, API testers, and technical writers who want clarity, speed, and control. Think of it as your API lab: local, fast, beautifully nerdy, and just the right amount of judgmental.
+
+<div className="vd-info" role="note">
+  <span className="ic" aria-hidden="true">i</span>
+  <p><b>New to APIs?</b> An API is just how two pieces of software talk to each other — your banking app asking a server for your balance, a weather app asking for today's forecast. An API client lets you send those requests yourself, so you can check that an API works before real software depends on it.</p>
+</div>
+
+<div className="vd-shot">
+  <img src="/img/geetingstarted/whatsvoiden.png" alt="Voiden showing a request and its response side by side" />
+</div>
+
+### What you can do with it
+
+<div className="vd-grid4">
+  <div><span className="lab">01 · Blocks</span><h4>Build requests like Lego</h4><p>Build, test, and link API requests like reusable blocks.</p></div>
+  <div><span className="lab">02 · Comments</span><h4>Annotate JSON &amp; XML</h4><p>Leave notes right next to the data.</p></div>
+  <div><span className="lab">03 · Previews</span><h4>See any response (even PDFs and videos)</h4><p>Preview what comes back, whatever it is.</p></div>
+  <div><span className="lab">04 · Workspace</span><h4>All local</h4><p>Environments, themes and scripts, without the cloud.</p></div>
+</div>
+
+## Philosophy
+
+<blockquote className="vd-quote">
+  <p>We believe in clarity, speed, and autonomy — because no one should need a login just to poke an endpoint.</p>
+</blockquote>
+
+Voiden is designed for devs who like their tools fast, local, and a little rebellious. You can read more [here](https://voiden.md/about) about how Voiden started and the principles we followed.
+
+- Git-native, file-centric way to work with APIs. Requests, docs, examples, and auth strategies all live together in plain `.void` files, versioned and reviewed just like code.
+- A unified source of truth for API knowledge, replacing scattered notes, docs, and examples with a single modular, reusable format that lives in your repo (and not someone else's cloud).
+- Offline-first, extensible system that avoids lock-in and treats API work with the same discipline, structure, and workflow as the rest of your codebase.
+
+## Now what?
+
+<div className="vd-grid3">
+  <a className="vd-card vd-step" href="/docs/getting-started-section/getting-started/installation"><span className="num">Step 1</span><strong>Install Voiden</strong><span className="vd-line">Check the installation guide before you start clicking random buttons.</span></a>
+  <a className="vd-card vd-step" href="/docs/getting-started-section/getting-started/quick-start"><span className="num">Step 2</span><strong>Create a project</strong><span className="vd-line">Follow the quick start to set up your first project.</span></a>
+  <a className="vd-card vd-step" href="/docs/getting-started-section/getting-started/quick-start"><span className="num">Step 3</span><strong>Send a request</strong><span className="vd-line">Add an endpoint block and hit send.</span></a>
+</div>
+
+## Feedback
+
+We truly value all feedback. Voiden is open-source, and we'd love for you to contribute, suggest improvements, or report issues. [Raise an issue](https://github.com/VoidenHQ/feedback/issues) or [talk to us on Discord](https://discord.com/invite/XSYCf7JF4F).
+
+<Feedback />
+
+<div style={{display: 'flex', justifyContent: 'flex-end', marginTop: 24}}>
+  <a className="vd-card" href="/docs/getting-started-section/getting-started/installation" style={{width: 280, alignItems: 'flex-end', textAlign: 'right'}}>
+    <span className="vd-eyebrow" style={{margin: 0}}>Next</span>
+    <strong>Installation →</strong>
+  </a>
+</div>

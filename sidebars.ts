@@ -10,7 +10,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'doc',
       id: 'getting-started-section/intro',
-      label: 'Welcome to Voiden Hub',
+      label: 'Welcome to Voiden',
     },
     {
       type: "category",

@@ -109,7 +109,7 @@ const config: Config = {
         },
         blog: false,
         theme: {
-          customCss: './src/css/custom.css',
+          customCss: ['./src/css/custom.css', './src/css/redesign.css'],
         },
       } satisfies Preset.Options,
     ],
@@ -136,6 +136,12 @@ const config: Config = {
         {
           type: 'search',
           position: 'right',
+        },
+        {
+          href: 'https://voiden.md/download',
+          label: 'Download',
+          position: 'right',
+          className: 'vd-download',
         },
         {
           position: 'right',
