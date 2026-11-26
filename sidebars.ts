@@ -33,6 +33,7 @@ const sidebars: SidebarsConfig = {
       items: [
         "getting-started-section/settings/appearance-setting",
         "getting-started-section/settings/general-setting",
+        "getting-started-section/settings/client-certificates",
       ],
     },
     {
@@ -95,6 +96,7 @@ const sidebars: SidebarsConfig = {
         "core-features-section/voiden-blocks/assertion-block",
         "core-features-section/voiden-blocks/reusable-blocks",
         "core-features-section/voiden-blocks/stitch-result",
+        "core-features-section/voiden-blocks/mock-server",
         {
           type: "category",
           label: "GraphQL Blocks",
@@ -218,6 +220,7 @@ const sidebars: SidebarsConfig = {
         "plugins/core-plugins/bruno-collection-importer",
         "plugins/core-plugins/simple-assertion",
         "plugins/core-plugins/voiden-faker",
+        "plugins/core-plugins/voiden-mock-server",
         {
           type: "category",
           label: "Socket & gRPC APIs",

@@ -68,6 +68,9 @@ Tired of your tab bar filling up every time you're just clicking around to peek 
 ### Security Settings
 - **Disable TLS Verification** — Toggle to bypass certificate validation. Only use this in testing environments, not in production.
 
+### Client Certificates (mTLS)
+APIs that require mutual TLS need your own certificate. Add PEM or PFX certificates here and Voiden attaches them to matching requests. See [Client Certificates (mTLS)](./client-certificates.md) for the full guide.
+
 ### Proxy Configuration
 Need to route requests through a proxy? Set it up here.
 
