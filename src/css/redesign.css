@@ -25,6 +25,11 @@
   --vd-label: #8b8b95;
   --vd-tint: color-mix(in srgb, var(--vd-accent) 12%, transparent);
   --vd-line: color-mix(in srgb, var(--vd-accent) 35%, transparent);
+  --vd-hero-glow: 26%;
+  --vd-hero-shadow: 0 20px 60px -24px color-mix(in srgb, var(--vd-accent) 45%, transparent);
+  --vd-card-shadow: 0 8px 28px -18px color-mix(in srgb, var(--vd-accent) 35%, transparent);
+  --vd-card-shadow-hover: 0 14px 36px -16px color-mix(in srgb, var(--vd-accent) 55%, transparent);
+  --vd-border-hover: color-mix(in srgb, var(--vd-accent) 40%, var(--vd-border));
 
   --ifm-background-color: var(--vd-bg);
   --ifm-background-surface-color: var(--vd-card);
@@ -61,6 +66,11 @@
   --vd-label: #62626c;
   --vd-tint: color-mix(in srgb, var(--vd-accent) 12%, transparent);
   --vd-line: color-mix(in srgb, var(--vd-accent) 40%, transparent);
+  --vd-hero-glow: 32%;
+  --vd-hero-shadow: 0 18px 50px -18px color-mix(in srgb, var(--vd-accent) 55%, transparent);
+  --vd-card-shadow: 0 8px 24px -14px color-mix(in srgb, var(--vd-accent) 45%, transparent);
+  --vd-card-shadow-hover: 0 14px 34px -14px color-mix(in srgb, var(--vd-accent) 65%, transparent);
+  --vd-border-hover: color-mix(in srgb, var(--vd-accent) 45%, var(--vd-border));
 
   --ifm-background-color: var(--vd-bg);
   --ifm-background-surface-color: var(--vd-card);
@@ -104,17 +114,24 @@
   border-radius: 10px; color: var(--vd-h);
 }
 [data-theme] .navbar__search-input::placeholder { color: var(--vd-label); }
+/* ⌘K hint keys: readable in both themes (the plugin default is faint on light) */
+[data-theme] .navbar__search kbd {
+  color: var(--vd-body) !important; background: var(--vd-bg) !important;
+  border: 1px solid var(--vd-label) !important; box-shadow: inset 0 -1px 0 var(--vd-label) !important;
+  font-family: var(--vd-mono); font-weight: 500; opacity: 1;
+}
 .vd-download.navbar__link {
   background: var(--vd-accent); color: var(--vd-accent-ink) !important; font-weight: 600;
-  padding: 0 16px; border-radius: 10px; min-height: 44px;
+  padding: 0 12px; border-radius: 8px; min-height: 34px; font-size: 14px;
 }
+.vd-download.navbar__link svg { width: 12px; height: 12px; margin-left: 4px; }
 .vd-download.navbar__link:hover { background: var(--vd-accent-light) !important; text-decoration: none; }
 
 /* ---------- Sidebar ---------- */
 [data-theme] .theme-doc-sidebar-container { border-right: 1px solid var(--vd-border) !important; }
 [data-theme] .sidebar-section-title,
 [data-theme] .menu__list-item .sidebar-section-title {
-  font: 500 11px/1 var(--vd-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vd-label);
+  font: 500 14px/1.2 var(--vd-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vd-label);
 }
 [data-theme] .menu__link {
   min-height: 44px; display: flex; align-items: center; border-radius: 8px; color: var(--vd-muted);
@@ -143,14 +160,17 @@
 [data-theme] .pagination-nav__sublabel { font: 500 11px var(--vd-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--vd-label); }
 
 /* ---------- On this page ---------- */
-[data-theme] .table-of-contents { border-left: 0; }
+/* One continuous rail on the list; nested items only indent their text, so the line never breaks. */
+[data-theme] .table-of-contents { border-left: 1px solid var(--vd-border-2); padding: 0; }
+[data-theme] .table-of-contents ul { margin: 0; padding: 0; border: 0; }
+[data-theme] .table-of-contents li { margin: 0; }
 [data-theme] .table-of-contents__link {
   display: flex; align-items: center; min-height: 44px; padding-left: 14px;
-  border-left: 1px solid var(--vd-border-2); color: var(--vd-muted); font-size: 14px;
+  border: 0; color: var(--vd-muted); font-size: 14px;
 }
-[data-theme] .table-of-contents__link:hover { color: var(--vd-h); border-left-color: var(--vd-label); }
-[data-theme] .table-of-contents__link--active { color: var(--vd-accent-light); border-left-color: var(--vd-accent); }
-[data-theme] .table-of-contents li { margin: 0; }
+[data-theme] .table-of-contents ul .table-of-contents__link { padding-left: 30px; }
+[data-theme] .table-of-contents__link:hover { color: var(--vd-h); box-shadow: -1px 0 0 0 var(--vd-label); }
+[data-theme] .table-of-contents__link--active { color: var(--vd-accent-light); box-shadow: -1px 0 0 0 var(--vd-accent); }
 
 /* ---------- Welcome page (docs/getting-started-section/intro.mdx) ---------- */
 .vd-btn {
@@ -165,7 +185,8 @@
 
 .vd-hero {
   position: relative; overflow: hidden; border: 1px solid var(--vd-border); border-radius: 20px; padding: 40px;
-  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vd-accent) 22%, transparent), transparent 55%), var(--vd-card);
+  background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vd-accent) var(--vd-hero-glow), transparent), transparent 60%), var(--vd-card);
+  border-color: var(--vd-border-hover); box-shadow: var(--vd-hero-shadow);
   margin-bottom: 8px;
 }
 .vd-pill {
@@ -233,8 +254,8 @@
   .vd-quote p { font-size: 20px; }
 }
 
-[data-theme='light'] .vd-hero { background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--vd-accent) 16%, transparent), transparent 55%), var(--vd-card); }
-[data-theme='light'] .vd-card, [data-theme='light'] .vd-quote, [data-theme='light'] .vd-hero,
-[data-theme='light'] .vd-grid4, [data-theme='light'] .pagination-nav__link { box-shadow: 0 1px 0 rgba(10, 10, 13, 0.04); }
+/* Violet glow and shadows: strengths come from the theme tokens above, so both themes share one rule. */
+.vd-card, .vd-quote, .vd-grid4, [data-theme] .pagination-nav__link { box-shadow: var(--vd-card-shadow); }
+.vd-card:hover, [data-theme] .pagination-nav__link:hover { border-color: var(--vd-border-hover); box-shadow: var(--vd-card-shadow-hover); }
 [data-theme='light'] .vd-pill { background: #fff; }
 [data-theme='light'] .vd-grid4 > div { background: var(--vd-card); }
