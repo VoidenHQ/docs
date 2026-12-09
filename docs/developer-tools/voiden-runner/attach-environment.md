@@ -39,9 +39,11 @@ TIMEOUT=5000
 Variables defined here are available in your `.void` files as `{{BASE_URL}}`, `{{API_KEY}}`, and so on.
 
 :::tip Absolute paths work too
+
 ```bash
 voiden-runner run auth.void --env /Users/jane/envs/production.env
 ```
+
 :::
 
 :::note --env is plain-dotenv only
@@ -91,7 +93,7 @@ voiden-runner run auth.void --env-var BASE_URL=https://api.example.com
 ```bash
 voiden-runner run auth.void \
   --env-var BASE_URL=https://api.example.com \
-  --env-var API_KEY=sk-abc123 \
+  --env-var TIMEOUT=5000 \
   --env-var USER_ID=42
 ```
 
@@ -104,28 +106,45 @@ Load a base environment and override specific values for the current run — `--
 ```bash
 voiden-runner run ./api-tests \
   --env .env.staging \
-  --env-var API_KEY=$SECRET_KEY
+  --env-var TIMEOUT=5000
 ```
 
 ```bash
 voiden-runner run ./api-tests \
   --profile staging \
-  --env-var API_KEY=$SECRET_KEY
+  --env-var TIMEOUT=5000
 ```
 
 ---
 
 ## Injecting secrets in CI
 
-Never commit secrets to version control. Inject them from your CI system's secret store instead:
+Never commit secrets to version control. If your CI system already injects a secret into the process environment under the same variable name used in the `.void` file, the runner resolves it directly.
 
 ```bash
-# In your CI shell, $API_KEY comes from a secret environment variable
-voiden-runner run ./api-tests \
-  --env .env.ci \
-  --env-var API_KEY=$API_KEY
+# API_KEY is already set by the CI secret store.
+voiden-runner run ./api-tests --fail-on-error
 ```
 
-:::warning Keep secrets out of .env files that are committed
-Use `.env.example` for documentation and `.env.local` (gitignored) for actual values.
+Use inline overrides for non-secret values. Expanding a secret into an `--env-var KEY=$VALUE` argument can expose it in process arguments or shell tracing. Keep full request/response reports and flags such as `--show-req` out of shared CI logs when they may contain credentials. An environment file or profile can override inherited variables, so avoid redefining the same secret in a committed profile.
+
+:::warning Keep secrets out of committed files
+Use `.env.example` for documentation and `.env.local` (gitignored) for actual values. Environment variables still need normal process and secret-store protections.
 :::
+
+### Example: assert a protected read-only request
+
+For a browser infrastructure workspace, create a `.void` request that checks its usage API before deciding whether a test run is needed. For example, [Cloudbrowser's scoped REST tokens](https://cloudbrowser.tv/docs/api-tokens) support a read-only `rest:read` credential.
+
+- Method: `GET`
+- URL: `https://cloudbrowser.tv/api/v1/usage`
+- Header: `Authorization` with value `Bearer {{CLOUDBROWSER_API_TOKEN}}`
+- Assertion: `status` equals `200`
+
+Configure the CI secret store to export `CLOUDBROWSER_API_TOKEN`, then run:
+
+```bash
+voiden-runner run usage.void --no-session --fail-on-error
+```
+
+A valid read-only credential should pass the status assertion; an invalid or revoked credential should fail it. The request reads usage without launching a browser. Use an expiring token for the intended workspace and revoke temporary verification credentials when finished.
