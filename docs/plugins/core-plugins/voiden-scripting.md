@@ -148,10 +148,10 @@ Voiden injects a global `voiden` object into every script. This is the main inte
 | API | Description |
 |---|---|
 | `voiden.env` | Read environment variables from the active environment |
-| `voiden.variables` | Get and set runtime variables shared across requests |
+| `voiden.variables` | Get, set and remove runtime variables shared across requests |
 | `voiden.log()` | Output messages to Voiden's script log panel |
 | `voiden.assert()` | Run assertions and surface results in the Response panel |
-| `voiden.request` | Access and mutate the outgoing request (headers, body, params) |
+| `voiden.request` | Access and mutate the outgoing request (headers, body, params), including removing headers |
 | `voiden.response` | Read the received response (status, body, headers) |
 
 > **JavaScript** — most `voiden` API calls are async and require `await` since they communicate via message passing to the main app process.
@@ -212,6 +212,64 @@ Runtime variables are dynamic values you can create, read, and update during exe
 </Tabs>
 
 ![pre-runtime](/img/plugins/pre-post/output.gif)
+
+### Removing runtime variables
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+    ```js
+    voiden.variables.unset("authToken");   // remove one
+    voiden.variables.clear();               // remove all
+    ```
+  </TabItem>
+  <TabItem value="py" label="Python">
+    ```py
+    voiden.variables.unset("authToken")   # remove one
+    voiden.variables.clear()             # remove all
+    ```
+  </TabItem>
+  <TabItem value="sh" label="Shell">
+    ```bash
+    voiden.variables.unset "authToken"   # remove one
+    voiden.variables.clear                  # remove all
+    ```
+  </TabItem>
+</Tabs>
+
+- `unset` removes one variable and does nothing if it doesn't exist. It needs a name: in JavaScript and Python, calling it with no name throws an error, and the script editor warns about it.
+- `clear` removes **all** the runtime variables the script can see: the active environment's variables plus the global ones. It never edits your environment files or other environments' variables.
+- If a name exists in both the global runtime and the active environment, `unset` removes it from both, so the global value can't show up in its place.
+- A removed variable is also removed from the saved runtime variables, so it stays gone on later requests and later runs. A request that still uses `{{process.name}}` isn't sent, and stops with an "unresolved runtime variable" error.
+- **Timing.** A `{{process.name}}` that is already in the *same* request's URL or headers is filled in before the pre-request script runs. Unsetting or overwriting that variable in the script only takes effect from the next request.
+
+---
+
+## Removing Headers
+
+Remove a header from the outgoing request in a pre-request script.
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+    ```js
+    voiden.request.headers.remove("X-Debug");
+    ```
+  </TabItem>
+  <TabItem value="py" label="Python">
+    ```py
+    voiden.request.headers.remove("X-Debug")
+    ```
+  </TabItem>
+  <TabItem value="sh" label="Shell">
+    ```bash
+    voiden.request.headers.remove "X-Debug"
+    ```
+  </TabItem>
+</Tabs>
+
+- The name isn't case-sensitive. It removes every header with that name and does nothing if there isn't one.
+- It also removes headers Voiden adds by itself (`User-Agent`, `Accept`, `Accept-Language`, `Accept-Encoding`, and the `Content-Type` that comes from the body). The client re-adds `User-Agent`, `Accept`, `Accept-Language` and `Accept-Encoding` when they're missing, so those go out with an empty value.
+- Cookies from the cookie jar are controlled with `cookie_jar: false`, not with `remove`.
+- A header the script adds again after removing it is sent.
 
 ---
 

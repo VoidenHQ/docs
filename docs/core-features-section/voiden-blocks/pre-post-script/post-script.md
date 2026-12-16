@@ -134,6 +134,36 @@ Runtime variables let you extract values from a response and carry them forward 
 </Tabs>
 
 
+### Remove a value
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+    ```js
+    voiden.variables.unset("authToken");   // remove one
+    voiden.variables.clear();               // remove all
+    ```
+  </TabItem>
+  <TabItem value="py" label="Python">
+    ```py
+    voiden.variables.unset("authToken")   # remove one
+    voiden.variables.clear()             # remove all
+    ```
+  </TabItem>
+  <TabItem value="sh" label="Shell">
+    ```bash
+    voiden.variables.unset "authToken"   # remove one
+    voiden.variables.clear                  # remove all
+    ```
+  </TabItem>
+</Tabs>
+
+- `unset` removes one variable and does nothing if it doesn't exist. It needs a name: in JavaScript and Python, calling it with no name throws an error, and the script editor warns about it.
+- `clear` removes **all** the runtime variables the script can see: the active environment's variables plus the global ones. It never edits your environment files or other environments' variables.
+- If a name exists in both the global runtime and the active environment, `unset` removes it from both, so the global value can't show up in its place.
+- A removed variable is also removed from the saved runtime variables, so it stays gone on later requests and later runs. A request that still uses `{{process.name}}` isn't sent, and stops with an "unresolved runtime variable" error.
+
+See [Runtime Variables](../../variables/runtime-variables.md#removing-runtime-variables) for the full rules.
+
 ---
 
 ## Summary

@@ -93,6 +93,36 @@ The following are a few common examples of what you can do inside a Pre Script. 
   </TabItem>
 </Tabs>
 
+## Remove a Header
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+    ```js
+    voiden.request.headers.remove("X-Debug");
+    ```
+  </TabItem>
+  <TabItem value="py" label="Python">
+    ```py
+    voiden.request.headers.remove("X-Debug")
+    ```
+  </TabItem>
+  <TabItem value="sh" label="Shell">
+    ```bash
+    voiden.request.headers.remove "X-Debug"
+    ```
+  </TabItem>
+</Tabs>
+
+- The name isn't case-sensitive, and every header with that name is removed. It does nothing if there's no such header.
+- It also removes headers Voiden adds by itself, such as `User-Agent`, `Accept`, `Accept-Language`, `Accept-Encoding`, and the `Content-Type` that comes from the body.
+- The HTTP client fills in `User-Agent`, `Accept`, `Accept-Language` and `Accept-Encoding` on its own when they're missing, so those are sent with an **empty value** instead of being left out.
+- Cookies from the [cookie jar](../../cookie-jar/cookie-jar-overview.md) aren't affected. To keep cookies off a request, set [`cookie_jar` to `false`](../../cookie-jar/cookie-jar-per-request.md#turn-the-jar-off-for-one-request).
+- If the script adds the header again after removing it, the new header is sent.
+
+:::note Needs Scripting plugin 1.2.0 or later
+`unset`, `clear` and `headers.remove` come with version 1.2.0 of the Scripting plugin. An older copy doesn't have them.
+:::
+
 ---
 
 ## Modify the Request Body

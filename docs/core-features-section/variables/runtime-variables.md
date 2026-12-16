@@ -4,6 +4,8 @@
   sidebar_label: Runtime
   sidebar_position: 3
 ---
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
 
 # Runtime Variables
 
@@ -109,6 +111,45 @@ Add a `/runtime-variables` block in your Voiden file:
 >         any_product: "{{$res.body.products.name}}"  # Gets first product's name
 >       any_id: "{{$res.body.ids}}"                 # Gets first ID in array
 >       ```
+
+---
+
+## Removing Runtime Variables
+
+A script can remove a runtime variable when you're done with it, for example when a user logs out, or before a test that needs a clean start.
+
+:::note Needs Scripting plugin 1.2.0 or later
+`unset`, `clear` and `headers.remove` come with version 1.2.0 of the Scripting plugin. An older copy doesn't have them.
+:::
+
+<Tabs>
+  <TabItem value="js" label="JavaScript" default>
+    ```js
+    voiden.variables.unset("authToken");   // remove one
+    voiden.variables.clear();               // remove all
+    ```
+  </TabItem>
+  <TabItem value="py" label="Python">
+    ```py
+    voiden.variables.unset("authToken")   # remove one
+    voiden.variables.clear()             # remove all
+    ```
+  </TabItem>
+  <TabItem value="sh" label="Shell">
+    ```bash
+    voiden.variables.unset "authToken"   # remove one
+    voiden.variables.clear                  # remove all
+    ```
+  </TabItem>
+</Tabs>
+
+- `unset` removes one variable and does nothing if it doesn't exist. It needs a name: in JavaScript and Python, calling it with no name throws an error, and the script editor warns about it.
+- `clear` removes **all** the runtime variables the script can see: the active environment's variables plus the global ones. It never edits your environment files or other environments' variables.
+- If a name exists in both the global runtime and the active environment, `unset` removes it from both, so the global value can't show up in its place.
+- A removed variable is also removed from the saved runtime variables, so it stays gone on later requests and later runs. A request that still uses `{{process.name}}` isn't sent, and stops with an "unresolved runtime variable" error.
+- **Timing.** A `{{process.name}}` that is already in the *same* request's URL or headers is filled in before the pre-request script runs. Unsetting or overwriting that variable in the script only takes effect from the next request.
+
+See [Post Script](../voiden-blocks/pre-post-script/post-script.md#remove-a-value) for where to put the call.
 
 ---
 
