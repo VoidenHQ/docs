@@ -38,9 +38,10 @@ Under the hood, the flow is straightforward:
 | Key | Values | Default | Description |
 |---|---|---|---|
 | `follow_redirects` | `true` / `false` | `true` (from global settings) | Whether to follow HTTP 3xx redirects automatically. Set to `false` to stop at the redirect and inspect the raw response. |
+| `cookie_jar` | `true` / `false` | `true` | Beta only. Whether this request uses the [cookie jar](../../cookie-jar/cookie-jar-per-request.md#turn-the-jar-off-for-one-request). Set to `false` to send no stored cookies and save none. |
 
 :::note
-`timeout` is currently a **global-only** setting, configured under **Settings → Requests → Timeout**. It is applied at the HTTP agent level and cannot be overridden per-request via the options table yet. Only `follow_redirects` is read from per-request metadata at this time.
+`timeout` is currently a **global-only** setting, configured under **Settings → Requests → Timeout**. It is applied at the HTTP agent level and cannot be overridden per-request via the options table yet. Only `follow_redirects` and `cookie_jar` are read from per-request metadata at this time.
 :::
 
 ---

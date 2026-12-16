@@ -28,6 +28,7 @@ voiden-runner run <paths...> [options]
 | `--bail`, `--stop-on-failure` | Stop immediately after the first failed request |
 | `--fail-on-error` | Run all files, then exit with code `1` if any failed |
 | `--no-session` | Stateless run — does not load or save session variables |
+| `--no-cookies` | Beta only. Do not store or send cookies. See [Cookies on the Command Line](../../core-features-section/cookie-jar/cookie-jar-command-line.md) |
 
 ### Environment
 

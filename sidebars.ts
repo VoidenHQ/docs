@@ -125,6 +125,20 @@ const sidebars: SidebarsConfig = {
       ],
     },
     {
+      type: "category",
+      label: "Cookie Jar",
+      items: [
+        "core-features-section/cookie-jar/cookie-jar-overview",
+        "core-features-section/cookie-jar/cookie-jar-getting-started",
+        "core-features-section/cookie-jar/cookie-jar-managing-cookies",
+        "core-features-section/cookie-jar/cookie-jar-per-request",
+        "core-features-section/cookie-jar/cookie-jar-scripts",
+        "core-features-section/cookie-jar/cookie-jar-command-line",
+        "core-features-section/cookie-jar/cookie-jar-how-it-works",
+        "core-features-section/cookie-jar/cookie-jar-troubleshooting",
+      ],
+    },
+    {
       type: "doc",
       id: "core-features-section/history/history-overview",
       label: "Execution History",

@@ -26,6 +26,9 @@ Closes [VoidenHQ/voiden#632](https://github.com/VoidenHQ/voiden/issues/632).
    - **Results**: the rows of the last statement (or rows affected), with Copy CSV / JSON
    - **Tables**: schemas, tables and columns, with Copy SELECT per table
    - **Connection**: driver, server version, host, database, user and timings
+   - **Compare**: this query's rows next to another SQL request's last result, with rows only one side has highlighted
+
+Click the **SQL** title in the block header to name a query (for example `Active users`). The name is saved in the file and shows in the response and in Compare.
 
 Run a DATABASE block with no SQL block to just connect and browse tables.
 
@@ -41,7 +44,6 @@ Separate requests with a request separator, like any other requests. Each reques
 
 - Shows at most 1000 rows per query. The full result is still read from the database, so add a `LIMIT` for big tables.
 - Queries time out after 2 minutes. There's no cancel yet.
-- The SQL editor has no SQL syntax highlighting yet.
 - The Runner CLI doesn't run SQL requests yet.
 - No SSH tunnels.
 

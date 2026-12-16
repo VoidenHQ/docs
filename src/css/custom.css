@@ -616,3 +616,10 @@ blockquote a:hover {
 .searchClearButton {
   cursor: default !important;
 }
+
+/* Cookie jar docs: soft frame around screenshots */
+.markdown img[src*="/img/cookie-jar/"] {
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-radius: 8px;
+  margin: 0.5rem 0 1rem;
+}
