@@ -61,6 +61,9 @@ Tired of your tab bar filling up every time you're just clicking around to peek 
 
 ![pending-files](/img/geetingstarted/pending-files.gif)
 
+### Vim Mode
+Prefer to keep your hands on the home row? Turn this on and Voiden's editors use Vim keybindings, with the current mode shown in the status bar. It's off by default. See [Vim Mode](../../core-features-section/vim-mode/vim-mode.md) for the full list of keys.
+
 ---
 
 ## Network

@@ -140,6 +140,11 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: "doc",
+      id: "core-features-section/vim-mode/vim-mode",
+      label: "Vim Mode",
+    },
+    {
+      type: "doc",
       id: "core-features-section/history/history-overview",
       label: "Execution History",
     },
