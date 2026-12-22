@@ -6,10 +6,6 @@ sidebar_label: Command Line
 
 # Cookies on the Command Line
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 [`voiden-runner`](../../developer-tools/voiden-runner/command-options.md) uses the same cookie jar as the app. A login in one file carries into the next, and the cookies are saved in the project, so the app and the command line share them.
 
 :::caution Needs a recent runner

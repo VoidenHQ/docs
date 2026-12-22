@@ -6,10 +6,6 @@ sidebar_label: Per Request
 
 # Controlling Cookies Per Request
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 Most of the time the jar does its job without help. When one request needs to behave differently, you can override a cookie for that request, or turn the jar off for it.
 
 | Want to | Do this |

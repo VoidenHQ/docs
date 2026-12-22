@@ -10,10 +10,6 @@ In a few minutes you'll log in once, call a second endpoint without adding anyth
 
 The examples use [httpbin.org](https://httpbin.org), a public test server. Its `/cookies/set` endpoint plays the role of a login, and `/cookies` shows which cookies it received.
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later), not in the stable release yet. It may change before it ships.
-:::
-
 ---
 
 ## Step 1: Log in
