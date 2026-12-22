@@ -8,10 +8,6 @@ sidebar_label: Overview
 
 The cookie jar stores the cookies a server sends and returns them on later requests. You log in once, and the rest of your requests are logged in too. There's no script to write and no header to copy.
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later), not in the stable release yet. It may change before it ships.
-:::
-
 :::tip New to it?
 Follow [Getting started](./cookie-jar-getting-started.md). It takes a few minutes and needs no setup.
 :::

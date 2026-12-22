@@ -6,10 +6,6 @@ sidebar_label: Managing Cookies
 
 # Managing Cookies
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 The **Cookies tab** shows every cookie the jar holds for the selected environment, and lets you add, edit and delete them.
 
 To open it, click the cookie icon (**Cookies**) at the top, next to the environment selector.

@@ -6,10 +6,6 @@ sidebar_label: How It Works
 
 # How Cookies Are Matched and Stored
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 This page is the reference for which cookies go with which request, and where they're kept.
 
 ---

@@ -6,10 +6,6 @@ sidebar_label: Troubleshooting
 
 # Cookie Jar Troubleshooting
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 ## A cookie isn't being sent
 
 Check these in order:

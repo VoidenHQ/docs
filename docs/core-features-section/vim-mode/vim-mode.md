@@ -10,10 +10,6 @@ Vim mode gives you Vim keybindings in Voiden's editors. Move with `h` `j` `k` `l
 
 It's **off by default**, so nothing changes until you turn it on.
 
-:::caution Beta only
-Vim mode is only available in the Voiden beta (2.5.1-beta.1 and later), not in the stable release yet. It may change before it ships.
-:::
-
 ---
 
 ## Turn it on

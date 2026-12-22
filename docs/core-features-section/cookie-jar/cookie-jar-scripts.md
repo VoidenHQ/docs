@@ -8,10 +8,6 @@ import TabItem from '@theme/TabItem';
 
 # Cookies in Scripts
 
-:::caution Beta only
-The cookie jar is only available in the Voiden beta (2.5.1-beta.1 and later).
-:::
-
 You don't need a script to send cookies, because that's automatic. You only need one to **read** or **change** cookies. The `voiden.cookies` object is available in [pre-request](../voiden-blocks/pre-post-script/pre-script.md) and [post-response](../voiden-blocks/pre-post-script/post-script.md) scripts.
 
 :::caution Needs the updated Scripting plugin
